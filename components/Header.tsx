@@ -18,9 +18,6 @@ export function Header() {
           <a href="#why" className="transition hover:text-rollit-green-dark">
             {t.nav.why}
           </a>
-          <a href="#sharks" className="transition hover:text-rollit-green-dark">
-            {t.nav.sharks}
-          </a>
         </nav>
         <div className="flex items-center gap-3">
           <LanguageToggle />

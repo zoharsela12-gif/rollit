@@ -1,9 +1,10 @@
 export type Lang = "he" | "en";
 
+export type ScooterUsage = "primary" | "secondary" | "shared" | "none";
+
 export type Dictionary = {
   meta: { title: string; description: string };
-  nav: { how: string; why: string; sharks: string; cta: string };
-  sharkBanner: string;
+  nav: { how: string; why: string; cta: string };
   hero: {
     eyebrow: string;
     title: string;
@@ -29,8 +30,10 @@ export type Dictionary = {
     subtitle: string;
     name: string;
     email: string;
-    phone: string;
+    age: string;
     city: string;
+    scooterUsageLabel: string;
+    scooterUsageOptions: { value: ScooterUsage; label: string }[];
     submit: string;
     submitting: string;
     success: string;
@@ -38,7 +41,7 @@ export type Dictionary = {
     privacy: string;
     namePlaceholder: string;
     emailPlaceholder: string;
-    phonePlaceholder: string;
+    agePlaceholder: string;
     cityPlaceholder: string;
   };
   footer: { tagline: string; rights: string; contact: string };
@@ -49,15 +52,13 @@ export const content: Record<Lang, Dictionary> = {
     meta: {
       title: "Rollit — ההתגלגלות המושלמת | Keep on Rolling",
       description:
-        "Rollit הופך את חוויית הקורקינט האישי לחוויה מושלמת — נשיאה ואחסון קלים בכל מקום. בקרוב בתוכנית הכרישים. הצטרפו לרשימת ההמתנה.",
+        "Rollit הופך את חוויית הקורקינט האישי לחוויה מושלמת — נשיאה ואחסון קלים בכל מקום. הצטרפו לרשימת ההמתנה.",
     },
     nav: {
       how: "איך זה עובד",
       why: "למה רוליט",
-      sharks: "הכרישים",
       cta: "הצטרפו לרשימה",
     },
-    sharkBanner: "🦈 בקרוב בתוכנית הכרישים — היו הראשונים לדעת",
     hero: {
       eyebrow: "Keep On Rolling",
       title: "עד עכשיו הנסיעה בקורקינט הייתה קלה. מעכשיו — גם הנשיאה והאחסון.",
@@ -137,8 +138,15 @@ export const content: Record<Lang, Dictionary> = {
         "השאירו פרטים ונעדכן אתכם ברגע שרוליט יוצא לדרך — כולל גישה מוקדמת והטבת השקה.",
       name: "שם מלא",
       email: "אימייל",
-      phone: "טלפון",
+      age: "גיל",
       city: "עיר מגורים",
+      scooterUsageLabel: "איך אתם משתמשים בקורקינט היום?",
+      scooterUsageOptions: [
+        { value: "primary", label: "אמצעי התניידות עיקרי" },
+        { value: "secondary", label: "אמצעי התניידות משני" },
+        { value: "shared", label: "משתמש/ת בקורקינטים שיתופיים" },
+        { value: "none", label: "לא משתמש/ת בקורקינט כיום" },
+      ],
       submit: "הצטרפו לרשימת ההמתנה",
       submitting: "שולח...",
       success: "תודה שנרשמתם! נחזור אליכם בקרוב 🎉",
@@ -146,7 +154,7 @@ export const content: Record<Lang, Dictionary> = {
       privacy: "הפרטים שלכם נשמרים באופן מאובטח ולא יועברו לצד שלישי.",
       namePlaceholder: "לדוגמה: דנה כהן",
       emailPlaceholder: "you@example.com",
-      phonePlaceholder: "050-1234567",
+      agePlaceholder: "לדוגמה: 27",
       cityPlaceholder: "תל אביב",
     },
     footer: {
@@ -159,15 +167,13 @@ export const content: Record<Lang, Dictionary> = {
     meta: {
       title: "Rollit — The Perfect Scooter Experience | Keep on Rolling",
       description:
-        "Rollit turns your personal kick scooter into the perfect ride — effortless to carry and store anywhere. Coming soon to Shark Tank Israel. Join the waitlist.",
+        "Rollit turns your personal kick scooter into the perfect ride — effortless to carry and store anywhere. Join the waitlist.",
     },
     nav: {
       how: "How it works",
       why: "Why Rollit",
-      sharks: "Shark Tank",
       cta: "Join the waitlist",
     },
-    sharkBanner: "🦈 Coming soon to Shark Tank Israel — be the first to know",
     hero: {
       eyebrow: "Keep On Rolling",
       title: "Riding your scooter was always easy. Now carrying and storing it is too.",
@@ -247,8 +253,15 @@ export const content: Record<Lang, Dictionary> = {
         "Leave your details and we'll update you the moment Rollit launches — including early access and a launch offer.",
       name: "Full name",
       email: "Email",
-      phone: "Phone",
+      age: "Age",
       city: "City",
+      scooterUsageLabel: "How do you use a scooter today?",
+      scooterUsageOptions: [
+        { value: "primary", label: "Main mode of transportation" },
+        { value: "secondary", label: "Secondary mode of transportation" },
+        { value: "shared", label: "I use shared/public scooters" },
+        { value: "none", label: "I don't use a scooter today" },
+      ],
       submit: "Join the waitlist",
       submitting: "Submitting...",
       success: "Thanks for signing up! We'll be in touch soon 🎉",
@@ -256,7 +269,7 @@ export const content: Record<Lang, Dictionary> = {
       privacy: "Your details are stored securely and never shared with third parties.",
       namePlaceholder: "e.g. Dana Cohen",
       emailPlaceholder: "you@example.com",
-      phonePlaceholder: "050-1234567",
+      agePlaceholder: "e.g. 27",
       cityPlaceholder: "Tel Aviv",
     },
     footer: {

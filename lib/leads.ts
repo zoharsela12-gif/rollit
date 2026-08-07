@@ -1,11 +1,13 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
+import type { ScooterUsage } from "./content";
 
 export type Lead = {
   name: string;
   email: string;
-  phone?: string;
+  age?: number;
   city?: string;
+  scooterUsage: ScooterUsage;
   lang?: string;
   createdAt: string;
 };

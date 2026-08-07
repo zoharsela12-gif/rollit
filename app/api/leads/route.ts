@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { saveLead } from "@/lib/leads";
+import type { ScooterUsage } from "@/lib/content";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SCOOTER_USAGE_VALUES: ScooterUsage[] = ["primary", "secondary", "shared", "none"];
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -11,7 +13,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { name, email, phone, city, lang } = body as Record<string, unknown>;
+  const { name, email, age, city, scooterUsage, lang } = body as Record<string, unknown>;
 
   if (typeof name !== "string" || name.trim().length === 0) {
     return NextResponse.json({ error: "Name is required" }, { status: 400 });
@@ -19,12 +21,22 @@ export async function POST(req: NextRequest) {
   if (typeof email !== "string" || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
   }
+  if (
+    typeof scooterUsage !== "string" ||
+    !SCOOTER_USAGE_VALUES.includes(scooterUsage as ScooterUsage)
+  ) {
+    return NextResponse.json({ error: "Valid scooter usage is required" }, { status: 400 });
+  }
+  if (age !== undefined && age !== null && (typeof age !== "number" || !Number.isFinite(age))) {
+    return NextResponse.json({ error: "Age must be a number" }, { status: 400 });
+  }
 
   await saveLead({
     name: name.trim(),
     email: email.trim().toLowerCase(),
-    phone: typeof phone === "string" ? phone.trim() : undefined,
+    age: typeof age === "number" ? age : undefined,
     city: typeof city === "string" ? city.trim() : undefined,
+    scooterUsage: scooterUsage as ScooterUsage,
     lang: typeof lang === "string" ? lang : undefined,
     createdAt: new Date().toISOString(),
   });

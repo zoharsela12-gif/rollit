@@ -15,11 +15,13 @@ export function LeadForm() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const ageRaw = formData.get("age");
     const payload = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
+      age: ageRaw ? Number(ageRaw) : undefined,
       city: String(formData.get("city") ?? ""),
+      scooterUsage: String(formData.get("scooterUsage") ?? ""),
       lang,
     };
 
@@ -79,12 +81,14 @@ export function LeadForm() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-sm font-medium text-neutral-700">
-                    {t.form.phone}
+                    {t.form.age}
                   </label>
                   <input
-                    name="phone"
-                    type="tel"
-                    placeholder={t.form.phonePlaceholder}
+                    name="age"
+                    type="number"
+                    min={5}
+                    max={110}
+                    placeholder={t.form.agePlaceholder}
                     className="w-full rounded-xl border border-neutral-300 px-4 py-2.5 outline-none transition focus:border-rollit-green focus:ring-2 focus:ring-rollit-lime/40"
                   />
                 </div>
@@ -100,6 +104,29 @@ export function LeadForm() {
                   />
                 </div>
               </div>
+
+              <fieldset>
+                <legend className="mb-2 block text-sm font-medium text-neutral-700">
+                  {t.form.scooterUsageLabel}
+                </legend>
+                <div className="space-y-2">
+                  {t.form.scooterUsageOptions.map((option) => (
+                    <label
+                      key={option.value}
+                      className="flex items-center gap-2 rounded-xl border border-neutral-200 px-4 py-2.5 text-sm text-neutral-700 transition has-[:checked]:border-rollit-green has-[:checked]:bg-rollit-lime/10"
+                    >
+                      <input
+                        type="radio"
+                        name="scooterUsage"
+                        value={option.value}
+                        required
+                        className="accent-[color:var(--rollit-green)]"
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
               {status === "error" && (
                 <p className="text-sm font-medium text-red-600">{t.form.error}</p>
