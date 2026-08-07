@@ -31,15 +31,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Age must be a number" }, { status: 400 });
   }
 
-  await saveLead({
-    name: name.trim(),
-    email: email.trim().toLowerCase(),
-    age: typeof age === "number" ? age : undefined,
-    city: typeof city === "string" ? city.trim() : undefined,
-    scooterUsage: scooterUsage as ScooterUsage,
-    lang: typeof lang === "string" ? lang : undefined,
-    createdAt: new Date().toISOString(),
-  });
+  try {
+    await saveLead({
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      age: typeof age === "number" ? age : undefined,
+      city: typeof city === "string" ? city.trim() : undefined,
+      scooterUsage: scooterUsage as ScooterUsage,
+      lang: typeof lang === "string" ? lang : undefined,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    if (message.includes("duplicate key")) {
+      return NextResponse.json({ error: "Email already registered" }, { status: 409 });
+    }
+    return NextResponse.json({ error: "Failed to save lead" }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

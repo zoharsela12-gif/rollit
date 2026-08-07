@@ -1,5 +1,4 @@
-import { mkdir, readFile, writeFile } from "fs/promises";
-import path from "path";
+import { supabase } from "./supabaseClient";
 import type { ScooterUsage } from "./content";
 
 export type Lead = {
@@ -9,26 +8,19 @@ export type Lead = {
   city?: string;
   scooterUsage: ScooterUsage;
   lang?: string;
-  createdAt: string;
 };
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "leads.json");
-
-// Local JSON-file store for early development. Swap this module's internals
-// for a Supabase insert (`supabase.from("leads").insert(lead)`) once the
-// project is ready to persist leads centrally — callers stay unchanged.
 export async function saveLead(lead: Lead): Promise<void> {
-  await mkdir(DATA_DIR, { recursive: true });
+  const { error } = await supabase.from("leads").insert({
+    name: lead.name,
+    email: lead.email,
+    age: lead.age ?? null,
+    city: lead.city || null,
+    scooter_usage: lead.scooterUsage,
+    lang: lead.lang || null,
+  });
 
-  let existing: Lead[] = [];
-  try {
-    const raw = await readFile(DATA_FILE, "utf-8");
-    existing = JSON.parse(raw);
-  } catch {
-    existing = [];
+  if (error) {
+    throw new Error(`Failed to save lead: ${error.message}`);
   }
-
-  existing.push(lead);
-  await writeFile(DATA_FILE, JSON.stringify(existing, null, 2), "utf-8");
 }
