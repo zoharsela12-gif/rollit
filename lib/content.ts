@@ -11,7 +11,6 @@ export type Dictionary = {
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    badge: string;
   };
   problem: {
     title: string;
@@ -66,7 +65,6 @@ export const content: Record<Lang, Dictionary> = {
         "Rollit הוא אביזר פטנט שמתלבש על רוב סוגי הקורקינטים ההופך אותם לקלים לנשיאה ולאחסון — בבית, ברכבת, בקניון ובכל מקום ציבורי.",
       ctaPrimary: "הצטרפו לרשימת ההמתנה",
       ctaSecondary: "איך זה עובד",
-      badge: "רשום בפטנט עולמי",
     },
     problem: {
       title: "הבעיה שכולנו מכירים",
@@ -181,7 +179,6 @@ export const content: Record<Lang, Dictionary> = {
         "Rollit is a patented accessory that fits most kick scooters and makes them effortless to carry and store — at home, on the train, at the mall, anywhere.",
       ctaPrimary: "Join the waitlist",
       ctaSecondary: "See how it works",
-      badge: "Globally patented",
     },
     problem: {
       title: "A problem every rider knows",
