@@ -4,7 +4,7 @@ export type ScooterUsage = "primary" | "secondary" | "shared" | "none";
 
 export type Dictionary = {
   meta: { title: string; description: string };
-  nav: { how: string; why: string; cta: string };
+  nav: { cta: string };
   hero: {
     eyebrow: string;
     title: string;
@@ -49,62 +49,59 @@ export type Dictionary = {
 export const content: Record<Lang, Dictionary> = {
   he: {
     meta: {
-      title: "Rollit — ההתגלגלות המושלמת | Keep on Rolling",
+      title: "Rollit — תפסיקו לסחוב. תתחילו להתגלגל.",
       description:
-        "Rollit הופך את חוויית הקורקינט האישי לחוויה מושלמת — נשיאה ואחסון קלים בכל מקום. הצטרפו לרשימת ההמתנה.",
+        "אביזר פטנט קטן שהופך כל קורקינט אישי לקל כנוצה — לקפל, לשאת ולשכוח שהוא שם. הצטרפו לרשימת ההמתנה ותהיו הראשונים לדעת.",
     },
     nav: {
-      how: "איך זה עובד",
-      why: "למה רוליט",
-      cta: "הצטרפו לרשימה",
+      cta: "אני בפנים",
     },
     hero: {
       eyebrow: "Keep On Rolling",
-      title: "עד עכשיו הנסיעה בקורקינט הייתה קלה. מעכשיו — גם הנשיאה והאחסון.",
+      title: "תפסיקו לסחוב את הקורקינט. תתחילו להתגלגל איתו.",
       subtitle:
-        "Rollit הוא אביזר פטנט שמתלבש על רוב סוגי הקורקינטים ההופך אותם לקלים לנשיאה ולאחסון — בבית, ברכבת, בקניון ובכל מקום ציבורי.",
-      ctaPrimary: "הצטרפו לרשימת ההמתנה",
+        "רוליט הוא אביזר פטנט קטן שמתלבש על רוב הקורקינטים והופך אותם לקלים כנוצה — לקפל, לשאת ולשכוח שהוא שם. גם ברכבת, גם בבית קפה, גם בכניסה לקניון.",
+      ctaPrimary: "תעדכנו אותי ראשון/ה",
       ctaSecondary: "איך זה עובד",
     },
     problem: {
-      title: "הבעיה שכולנו מכירים",
+      title: "אתם מכירים את זה",
       subtitle:
-        "קורקינט פרטי הוא הכי נוח לנסיעה — אבל ברגע שהנסיעה נגמרת, מתחילה הבעיה.",
+        "קורקינט פרטי הוא הכי כיף שיש בדרך לאנשהו. אז למה ברגע שיורדים ממנו, הכיף נגמר?",
       points: [
         {
-          title: "כבד ומסורבל",
-          text: "קורקינט שוקל בין 12–26 ק״ג, וגם כשהוא מקופל הוא לא נוח לאחיזה או לנשיאה.",
+          title: "12–26 ק״ג של כאב ראש",
+          text: "גם כשהוא מקופל, קורקינט הוא עדיין חתיכת מתכת שלא נעים להחזיק, לא כל שכן לסחוב ברחוב.",
         },
         {
-          title: "לא תמיד יש איפה להניח אותו",
-          text: "בבית קפה, במסעדה, ברכבת ובקניון — תמיד צריך לחפש פינה, לשמור עליו או לבקש רשות.",
+          title: "אין לו איפה “לשבת”",
+          text: "בבית קפה, במסעדה, ברכבת, בקניון — תמיד יוצא לחפש פינה, להתנצל או לבקש רשות.",
         },
         {
-          title: "קורקינט שיתופי הוא לא הפתרון",
-          text: "עולה יקר בשימוש ממושך, לא תמיד זמין, פחות היגייני ואין ערבות לבטיחות הכלי.",
+          title: "השיתופי? כבר הייתם שם",
+          text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים.",
         },
       ],
     },
     solution: {
-      title: "מה Rollit נותן לכם",
-      subtitle:
-        "אביזר קטן שהופך את הקורקינט האישי שלכם לפתרון הניידות המושלם — מהבית ועד היעד, ובחזרה.",
+      title: "כאן נכנס רוליט",
+      subtitle: "אביזר אחד קטן. שינוי ענק בחוויה — מהבית ועד היעד, ובחזרה.",
       points: [
         {
-          title: "מתלבש על רוב הקורקינטים",
-          text: "פתרון אוניברסלי שמתאים לרוב הדגמים הקיימים בשוק, בלי לוותר על הקורקינט שאתם כבר אוהבים.",
+          title: "מתאים כמעט לכל קורקינט",
+          text: "לא צריך להחליף קורקינט — רוליט מתלבש על רוב הדגמים בשוק ופשוט עושה את הקסם.",
         },
         {
-          title: "נשיאה קלה ונוחה",
-          text: "השטח הנדרש לאחיזה ולאחסון מינימלי — קל להסתובב איתו בכל מקום ציבורי.",
+          title: "נושאים בלי לחשוב פעמיים",
+          text: "כף יד אחת, בלי מאמץ, בלי להתפתל — ברחוב, במדרגות, בכל מקום ציבורי.",
         },
         {
-          title: "אחסון חכם בכל מקום",
-          text: "בבית, במשרד או במסעדה — הקורקינט המקופל עומד לידכם בלי לתפוס מקום.",
+          title: "תופס מקום של כלום",
+          text: "בבית, במשרד, במסעדה — הקורקינט המקופל פשוט עומד לידכם, ולא תופס מקום.",
         },
         {
-          title: "עיצוב אורבני וצעיר",
-          text: "שפה עיצובית נקייה, ידידותית לסביבה ולמשתמש — בהשראת חיי העיר.",
+          title: "עיצוב שמדבר אורבני",
+          text: "קווים נקיים, אנרגיה צעירה, ואישיות שמתאימה למי שחי בקצב של העיר.",
         },
       ],
     },
@@ -112,42 +109,42 @@ export const content: Record<Lang, Dictionary> = {
       title: "למה עכשיו",
       points: [
         {
-          title: "תחבורה ירוקה",
-          text: "עידוד השימוש בתחבורה ירוקה והפחתת זיהום הסביבה — מגמה שרק מתחזקת בישראל ובעולם.",
+          title: "כי ירוק זה הכיוון",
+          text: "עוד ועוד אנשים עוברים לתחבורה ירוקה — רוליט עוזר לכם לעשות את זה בלי להתפשר על נוחות.",
         },
         {
-          title: "בטיחות ואיכות אישית",
-          text: "נסיעה בקורקינט האישי מאפשרת לדעת את מצב הכלי — בטיחותית וסטרילית יותר משיתופי.",
+          title: "כי זה הקורקינט שלכם, לא של כולם",
+          text: "כשנוסעים על הקורקינט האישי שלכם, אתם יודעים בדיוק מה מצבו — בטוח ונקי יותר מכל שיתופי.",
         },
         {
-          title: "חיסכון לאורך זמן",
-          text: "קורקינט אישי חוסך בהוצאות היום־יומיות לעומת שימוש ממושך בקורקינט שיתופי.",
+          title: "כי בסוף זה גם חוסך לכם כסף",
+          text: "קורקינט אישי, לאורך זמן, פשוט יוצא הרבה יותר משתלם מנסיעות חוזרות בשיתופי.",
         },
       ],
     },
     patents: {
-      title: "רשום בפטנט",
-      subtitle: "הגנה על הקניין הרוחני במדינות מפתח בעולם",
+      title: "מוגן ברמה גלובלית",
+      subtitle: "כי רעיון טוב שומרים עליו — בישראל ובעולם",
       countries: ["ישראל", "ארה״ב", "בריטניה", "גרמניה", "סין"],
     },
     form: {
-      title: "היו הראשונים לדעת",
+      title: "רוצים להיות בפנים מהיום הראשון?",
       subtitle:
-        "השאירו פרטים ונעדכן אתכם ברגע שרוליט יוצא לדרך — כולל גישה מוקדמת והטבת השקה.",
+        "השאירו פרטים ותהיו הראשונים לדעת מתי רוליט יוצא לדרך — כולל גישה מוקדמת והטבת השקה בלעדית.",
       name: "שם מלא",
       email: "אימייל",
       age: "גיל",
       city: "עיר מגורים",
-      scooterUsageLabel: "איך אתם משתמשים בקורקינט היום?",
+      scooterUsageLabel: "ספרו לנו — איך אתם מתנהלים עם קורקינט היום?",
       scooterUsageOptions: [
-        { value: "primary", label: "אמצעי התניידות עיקרי" },
+        { value: "primary", label: "אמצעי התניידות עיקרי שלי" },
         { value: "secondary", label: "אמצעי התניידות משני" },
         { value: "shared", label: "משתמש/ת בקורקינטים שיתופיים" },
         { value: "none", label: "לא משתמש/ת בקורקינט כיום" },
       ],
-      submit: "הצטרפו לרשימת ההמתנה",
+      submit: "כן, תעדכנו אותי!",
       submitting: "שולח...",
-      success: "תודה שנרשמתם! נחזור אליכם בקרוב 🎉",
+      success: "אתם בפנים! נדבר בקרוב 🎉",
       error: "משהו השתבש. נסו שוב או צרו איתנו קשר ישירות.",
       privacy: "הפרטים שלכם נשמרים באופן מאובטח ולא יועברו לצד שלישי.",
       namePlaceholder: "לדוגמה: דנה כהן",
@@ -163,62 +160,59 @@ export const content: Record<Lang, Dictionary> = {
   },
   en: {
     meta: {
-      title: "Rollit — The Perfect Scooter Experience | Keep on Rolling",
+      title: "Rollit — Stop carrying. Start rolling.",
       description:
-        "Rollit turns your personal kick scooter into the perfect ride — effortless to carry and store anywhere. Join the waitlist.",
+        "A tiny patented add-on that makes your personal scooter featherlight — fold it, carry it, forget it's there. Join the waitlist and be first to know.",
     },
     nav: {
-      how: "How it works",
-      why: "Why Rollit",
-      cta: "Join the waitlist",
+      cta: "I'm in",
     },
     hero: {
       eyebrow: "Keep On Rolling",
-      title: "Riding your scooter was always easy. Now carrying and storing it is too.",
+      title: "Stop carrying your scooter. Start rolling with it.",
       subtitle:
-        "Rollit is a patented accessory that fits most kick scooters and makes them effortless to carry and store — at home, on the train, at the mall, anywhere.",
-      ctaPrimary: "Join the waitlist",
+        "Rollit is a tiny patented add-on that fits most scooters and makes them featherlight — fold it, carry it, forget it's there. On the train, at a café, walking into the mall.",
+      ctaPrimary: "Update me first",
       ctaSecondary: "See how it works",
     },
     problem: {
-      title: "A problem every rider knows",
+      title: "You know this feeling",
       subtitle:
-        "A personal scooter is the best way to ride — but the moment the ride ends, the hassle begins.",
+        "Riding your own scooter is the best part of the trip. So why does the fun stop the second you step off?",
       points: [
         {
-          title: "Heavy and awkward",
-          text: "Scooters weigh 12–26 kg, and even folded they're bulky and uncomfortable to hold.",
+          title: "12–26kg of headache",
+          text: "Even folded, it's still an awkward hunk of metal nobody wants to hold, let alone carry down the street.",
         },
         {
-          title: "Nowhere good to put it",
-          text: "In cafes, restaurants, trains and malls — you're always hunting for a corner or asking permission.",
+          title: "It has nowhere to “sit”",
+          text: "Cafés, restaurants, trains, malls — you're always hunting for a corner, apologizing, or asking permission.",
         },
         {
-          title: "Shared scooters aren't the answer",
-          text: "Expensive over time, not always available, less hygienic, and no guarantee on safety or quality.",
+          title: "Been there, done shared",
+          text: "Pricier long-term, not always around, not always clean, and nobody's guaranteeing those brakes actually work.",
         },
       ],
     },
     solution: {
-      title: "What Rollit gives you",
-      subtitle:
-        "A small accessory that turns your own scooter into the perfect mobility solution — door to door.",
+      title: "Enter Rollit",
+      subtitle: "One small add-on. A completely different experience — door to door.",
       points: [
         {
-          title: "Fits most scooters",
-          text: "A universal solution that works with most models already on the market — keep the scooter you love.",
+          title: "Fits almost any scooter",
+          text: "No need to switch scooters — Rollit clips onto most models already on the market and just works.",
         },
         {
-          title: "Effortless to carry",
-          text: "Minimal grip and footprint needed — easy to move through any public space.",
+          title: "Carry it without thinking twice",
+          text: "One hand, zero effort, no wrestling with it — on the street, on stairs, anywhere people are around.",
         },
         {
-          title: "Smart storage anywhere",
-          text: "At home, at the office, or at a restaurant — your folded scooter stays neatly by your side.",
+          title: "Takes up basically no space",
+          text: "At home, at the office, at a restaurant — your folded scooter just sits there, out of everyone's way.",
         },
         {
-          title: "Urban, youthful design",
-          text: "A clean design language, friendly to both the environment and the user — inspired by city life.",
+          title: "Design that gets the city",
+          text: "Clean lines, young energy, a look that fits how you actually live.",
         },
       ],
     },
@@ -226,42 +220,42 @@ export const content: Record<Lang, Dictionary> = {
       title: "Why now",
       points: [
         {
-          title: "Green transportation",
-          text: "A growing global and local push toward green mobility and lower emissions.",
+          title: "Because green is the direction",
+          text: "More people are switching to green mobility every day — Rollit lets you do it without giving up comfort.",
         },
         {
-          title: "Safety and quality",
-          text: "Riding your own scooter means knowing its condition — safer and more hygienic than sharing.",
+          title: "Because it's your scooter, not everyone's",
+          text: "Riding your own scooter means knowing exactly what you're riding — safer and cleaner than any shared ride.",
         },
         {
-          title: "Saves money over time",
-          text: "Owning a personal scooter is cheaper day-to-day than repeated shared-scooter rides.",
+          title: "Because it saves you money too",
+          text: "Over time, owning your scooter is simply a better deal than repeated shared-scooter rides.",
         },
       ],
     },
     patents: {
-      title: "Patent protected",
-      subtitle: "IP protection registered across key global markets",
+      title: "Protected worldwide",
+      subtitle: "Because a good idea is worth protecting — in Israel and beyond",
       countries: ["Israel", "USA", "UK", "Germany", "China"],
     },
     form: {
-      title: "Be the first to know",
+      title: "Want in from day one?",
       subtitle:
-        "Leave your details and we'll update you the moment Rollit launches — including early access and a launch offer.",
+        "Leave your details and be the first to know when Rollit launches — including early access and an exclusive launch offer.",
       name: "Full name",
       email: "Email",
       age: "Age",
       city: "City",
-      scooterUsageLabel: "How do you use a scooter today?",
+      scooterUsageLabel: "Tell us — how do you get around with a scooter today?",
       scooterUsageOptions: [
-        { value: "primary", label: "Main mode of transportation" },
-        { value: "secondary", label: "Secondary mode of transportation" },
+        { value: "primary", label: "My main mode of transportation" },
+        { value: "secondary", label: "A secondary mode of transportation" },
         { value: "shared", label: "I use shared/public scooters" },
         { value: "none", label: "I don't use a scooter today" },
       ],
-      submit: "Join the waitlist",
+      submit: "Yes, keep me posted!",
       submitting: "Submitting...",
-      success: "Thanks for signing up! We'll be in touch soon 🎉",
+      success: "You're in! Talk soon 🎉",
       error: "Something went wrong. Please try again or contact us directly.",
       privacy: "Your details are stored securely and never shared with third parties.",
       namePlaceholder: "e.g. Dana Cohen",

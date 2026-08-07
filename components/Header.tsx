@@ -11,14 +11,6 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full border-b border-neutral-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Logo />
-        <nav className="hidden items-center gap-6 text-sm font-medium text-neutral-700 md:flex">
-          <a href="#solution" className="transition hover:text-rollit-green-dark">
-            {t.nav.how}
-          </a>
-          <a href="#why" className="transition hover:text-rollit-green-dark">
-            {t.nav.why}
-          </a>
-        </nav>
         <div className="flex items-center gap-3">
           <LanguageToggle />
           <a
