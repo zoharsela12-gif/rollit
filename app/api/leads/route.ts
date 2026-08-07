@@ -45,7 +45,8 @@ export async function POST(req: NextRequest) {
     if (message.includes("duplicate key")) {
       return NextResponse.json({ error: "Email already registered" }, { status: 409 });
     }
-    return NextResponse.json({ error: "Failed to save lead" }, { status: 500 });
+    // TEMP: surfacing the real error to diagnose the production 500 — revert once fixed.
+    return NextResponse.json({ error: "Failed to save lead", detail: message }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });
