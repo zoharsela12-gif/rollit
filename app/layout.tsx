@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Heebo } from "next/font/google";
+import { Rubik } from "next/font/google";
 import "./globals.css";
+import "./landing.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import { content } from "@/lib/content";
 
-const heebo = Heebo({
-  variable: "--font-heebo",
+const rubik = Rubik({
+  variable: "--font-rubik",
   subsets: ["latin", "hebrew"],
 });
 
@@ -26,11 +27,11 @@ const setInitialLangScript = `
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="he" dir="rtl" className={rubik.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setInitialLangScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-neutral-900" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

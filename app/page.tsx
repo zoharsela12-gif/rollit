@@ -1,25 +1,5 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ProblemSection } from "@/components/ProblemSection";
-import { SolutionSection } from "@/components/SolutionSection";
-import { WhySection } from "@/components/WhySection";
-import { PatentBadges } from "@/components/PatentBadges";
-import { LeadForm } from "@/components/LeadForm";
-import { Footer } from "@/components/Footer";
+import { Landing } from "@/components/Landing";
 
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <ProblemSection />
-        <SolutionSection />
-        <WhySection />
-        <PatentBadges />
-        <LeadForm />
-      </main>
-      <Footer />
-    </>
-  );
+  return <Landing />;
 }
