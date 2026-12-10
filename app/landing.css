@@ -123,6 +123,7 @@ p{margin:0}
  .cmp .cw{box-shadow:none}
  .cmp{gap:6px}
 }
+.pains .lede{margin:16px 0 44px}
 /* how */
 .how{background:var(--card);border-block:1px solid var(--line)}
 .how h2{margin-bottom:48px}

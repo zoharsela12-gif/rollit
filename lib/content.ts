@@ -18,6 +18,7 @@ export type Dictionary = {
     play: string;
   };
   mile: { title: string; lede: string; imageAlt: string; points: Item[] };
+  pains: { title: string; lede: string; points: Item[] };
   route: {
     title: string;
     lede: string;
@@ -104,6 +105,15 @@ export const content: Record<Lang, Dictionary> = {
         { title: "בלי פקקים ובלי חניה", text: "לא מחפשים חניה ליד העבודה ולא עומדים בפקק בכניסה לעיר." },
         { title: "בלי לסחוב בתחנה", text: "בתחנה הקורקינט מתקפל ומתגלגל לצידך, ברציף, במדרגות ובקרון." },
         { title: "נסיעה ירוקה מדלת לדלת", text: "רכב אחד פחות על הכביש, ואפס פליטות בקילומטרים שבהם פעם נסעת ברכב." },
+      ],
+    },
+    pains: {
+      title: "מכירים את זה?",
+      lede: "קורקינט פרטי הוא הכי כיף שיש בדרך לאנשהו. אז למה ברגע שיורדים ממנו, הכיף נגמר?",
+      points: [
+        { title: "12–26 ק\"ג של כאב ראש", text: "גם כשהוא מקופל, קורקינט הוא עדיין חתיכת מתכת שלא נעים להחזיק, לא כל שכן לסחוב ברחוב." },
+        { title: "אין לו איפה \"לשבת\"", text: "בבית קפה, במסעדה, ברכבת, בקניון — תמיד יוצא לחפש פינה, להתנצל או לבקש רשות." },
+        { title: "השיתופי? כבר הייתם שם", text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים." },
       ],
     },
     route: {
@@ -230,6 +240,15 @@ export const content: Record<Lang, Dictionary> = {
         { title: "No traffic, no parking", text: "No hunting for parking near work and no queue at the city entrance." },
         { title: "No carrying at the station", text: "At the station the scooter folds and rolls beside you, on the platform, the stairs and the train." },
         { title: "Green, door to door", text: "One less car on the road, and zero emissions on the miles you used to drive." },
+      ],
+    },
+    pains: {
+      title: "Sound familiar?",
+      lede: "A personal scooter is the most fun way to get somewhere. So why does the fun stop the moment you step off?",
+      points: [
+        { title: "12–26 kg of headache", text: "Even folded, a scooter is still a chunk of metal that's no fun to hold, let alone carry down the street." },
+        { title: "Nowhere for it to \"sit\"", text: "At a café, a restaurant, on the train, at the mall: you always end up hunting for a corner, apologizing or asking permission." },
+        { title: "Shared scooters? Been there", text: "Pricey over time, not always available, not always clean, and nobody promises the brakes even work." },
       ],
     },
     route: {

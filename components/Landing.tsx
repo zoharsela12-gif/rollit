@@ -179,6 +179,21 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="pains sec pad" id="pains">
+          <div className="wrap">
+            <h2>{t.pains.title}</h2>
+            <p className="lede">{t.pains.lede}</p>
+            <div className="bgrid">
+              {t.pains.points.map((p) => (
+                <article className="bn" key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="route sec pad" id="route">
           <div className="wrap">
             <div className="head">
