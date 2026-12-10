@@ -113,7 +113,7 @@ export const content: Record<Lang, Dictionary> = {
       points: [
         { title: "12–26 ק\"ג של כאב ראש", text: "גם כשהוא מקופל, קורקינט הוא עדיין חתיכת מתכת שלא נעים לסחוב ולהרים." },
         { title: "אין לו איפה \"לשבת\"", text: "בבית קפה, במסעדה, ברכבת, בקניון – תמיד צריך לחפש פינה, להתנצל או לבקש רשות." },
-        { title: "השיתופי? כבר הייתם שם", text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים." },
+        { title: "השיתופי?", text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים." },
       ],
     },
     route: {
@@ -248,7 +248,7 @@ export const content: Record<Lang, Dictionary> = {
       points: [
         { title: "12–26 kg of headache", text: "Even folded, a scooter is still a chunk of metal that's no fun to carry or lift." },
         { title: "Nowhere for it to \"sit\"", text: "At a café, a restaurant, on the train, at the mall: you always end up hunting for a corner, apologizing or asking permission." },
-        { title: "Shared scooters? Been there", text: "Pricey over time, not always available, not always clean, and nobody promises the brakes even work." },
+        { title: "Shared scooters?", text: "Pricey over time, not always available, not always clean, and nobody promises the brakes even work." },
       ],
     },
     route: {
