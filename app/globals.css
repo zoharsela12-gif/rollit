@@ -20,13 +20,13 @@
   --color-rollit-lime: var(--rollit-lime);
   --color-rollit-yellow: var(--rollit-yellow);
   --color-rollit-ink: var(--rollit-ink);
-  --font-sans: var(--font-heebo);
+  --font-sans: var(--font-rubik);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-heebo), Arial, Helvetica, sans-serif;
+  font-family: var(--font-rubik), Arial, Helvetica, sans-serif;
 }
 
 .rollit-gradient {

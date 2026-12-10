@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "duplicate" | "error";
 
 export function LeadForm() {
   const { t, lang } = useLanguage();
@@ -31,6 +31,10 @@ export function LeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (res.status === 409) {
+        setStatus("duplicate");
+        return;
+      }
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       form.reset();
@@ -39,113 +43,60 @@ export function LeadForm() {
     }
   }
 
-  return (
-    <section id="lead-form" className="bg-white py-20">
-      <div className="mx-auto max-w-2xl px-5">
-        <div className="rounded-3xl border border-neutral-200 p-8 shadow-lg md:p-10">
-          <h2 className="text-3xl font-extrabold text-rollit-ink">
-            {t.form.title}
-          </h2>
-          <p className="mt-2 text-neutral-600">{t.form.subtitle}</p>
-
-          {status === "success" ? (
-            <p className="mt-8 rounded-xl bg-rollit-lime/20 px-4 py-3 font-medium text-rollit-green-dark">
-              {t.form.success}
-            </p>
-          ) : (
-            <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-              <div>
-                <label className="mb-1 block text-sm font-medium text-neutral-700">
-                  {t.form.name}
-                </label>
-                <input
-                  name="name"
-                  type="text"
-                  required
-                  placeholder={t.form.namePlaceholder}
-                  className="w-full rounded-xl border border-neutral-300 px-4 py-2.5 outline-none transition focus:border-rollit-green focus:ring-2 focus:ring-rollit-lime/40"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-neutral-700">
-                  {t.form.email}
-                </label>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  placeholder={t.form.emailPlaceholder}
-                  className="w-full rounded-xl border border-neutral-300 px-4 py-2.5 outline-none transition focus:border-rollit-green focus:ring-2 focus:ring-rollit-lime/40"
-                />
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-neutral-700">
-                    {t.form.age}
-                  </label>
-                  <input
-                    name="age"
-                    type="number"
-                    min={5}
-                    max={110}
-                    placeholder={t.form.agePlaceholder}
-                    className="w-full rounded-xl border border-neutral-300 px-4 py-2.5 outline-none transition focus:border-rollit-green focus:ring-2 focus:ring-rollit-lime/40"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-neutral-700">
-                    {t.form.city}
-                  </label>
-                  <input
-                    name="city"
-                    type="text"
-                    placeholder={t.form.cityPlaceholder}
-                    className="w-full rounded-xl border border-neutral-300 px-4 py-2.5 outline-none transition focus:border-rollit-green focus:ring-2 focus:ring-rollit-lime/40"
-                  />
-                </div>
-              </div>
-
-              <fieldset>
-                <legend className="mb-2 block text-sm font-medium text-neutral-700">
-                  {t.form.scooterUsageLabel}
-                </legend>
-                <div className="space-y-2">
-                  {t.form.scooterUsageOptions.map((option) => (
-                    <label
-                      key={option.value}
-                      className="flex items-center gap-2 rounded-xl border border-neutral-200 px-4 py-2.5 text-sm text-neutral-700 transition has-[:checked]:border-rollit-green has-[:checked]:bg-rollit-lime/10"
-                    >
-                      <input
-                        type="radio"
-                        name="scooterUsage"
-                        value={option.value}
-                        required
-                        className="accent-[color:var(--rollit-green)]"
-                      />
-                      {option.label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              {status === "error" && (
-                <p className="text-sm font-medium text-red-600">{t.form.error}</p>
-              )}
-
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="w-full rounded-full bg-rollit-ink px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 disabled:opacity-60"
-              >
-                {status === "submitting" ? t.form.submitting : t.form.submit}
-              </button>
-              <p className="text-center text-xs text-neutral-500">
-                {t.form.privacy}
-              </p>
-            </form>
-          )}
-        </div>
+  if (status === "success" || status === "duplicate") {
+    return (
+      <div className="formcard" id="lead-form">
+        <p className="msg" role="status">
+          {status === "success" ? t.form.success : t.form.duplicate}
+        </p>
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <form id="lead-form" className="formcard" onSubmit={handleSubmit}>
+      <div className="two">
+        <label>
+          {t.form.name}
+          <input name="name" type="text" required autoComplete="name" placeholder={t.form.namePlaceholder} />
+        </label>
+        <label>
+          {t.form.email}
+          <input name="email" type="email" required autoComplete="email" dir="ltr" placeholder={t.form.emailPlaceholder} />
+        </label>
+      </div>
+      <div className="two">
+        <label>
+          {t.form.age}
+          <input name="age" type="number" inputMode="numeric" min={5} max={110} placeholder={t.form.agePlaceholder} />
+        </label>
+        <label>
+          {t.form.city}
+          <input name="city" type="text" autoComplete="address-level2" placeholder={t.form.cityPlaceholder} />
+        </label>
+      </div>
+      <label>
+        {t.form.scooterUsageLabel}
+        <select name="scooterUsage" required defaultValue="">
+          <option value="" disabled>
+            {t.form.scooterUsagePlaceholder}
+          </option>
+          {t.form.scooterUsageOptions.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button className="btn" type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? t.form.submitting : t.form.submit}
+      </button>
+      {status === "error" && (
+        <p className="msg err" role="alert">
+          {t.form.error}
+        </p>
+      )}
+      <p className="fine">{t.form.privacy}</p>
+    </form>
   );
 }
