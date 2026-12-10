@@ -64,7 +64,7 @@ export const content: Record<Lang, Dictionary> = {
     meta: {
       title: "Rollit. מתגלגל גם מקופל.",
       description:
-        "Rollit מתחבר לקורקינט שכבר יש לך, כך שהוא מתגלגל איתך מהבית, דרך התחנה ועד השולחן במשרד. הפתרון לקילומטר הראשון והאחרון, בלי רכב.",
+        "Rollit מתחבר לקורקינט שכבר יש לך, כך שהוא מתגלגל איתך מהבית, דרך התחנה ועד השולחן במשרד. הפתרון לקילומטר הראשון והאחרון.",
     },
     nav: {
       label: "ניווט",
@@ -97,7 +97,7 @@ export const content: Record<Lang, Dictionary> = {
       play: "הפעלת האנימציה",
     },
     mile: {
-      title: "הפתרון לקילומטר הראשון והאחרון, בלי רכב.",
+      title: "הפתרון לקילומטר הראשון והאחרון.",
       lede: "רכבת ואוטובוס מצוינים באמצע הדרך. הבעיה היא להגיע אליהם ומהם. קורקינט פותר את זה, אבל עד היום היה צריך לסחוב אותו לתוך התחבורה הציבורית, ולכן הרבה אנשים פשוט נשארו ברכב. Rollit סוגר את הפער.",
       imageAlt: "קורקינט עם Rollit בשביל ירוק באור שקיעה",
       points: [
@@ -190,7 +190,7 @@ export const content: Record<Lang, Dictionary> = {
     meta: {
       title: "Rollit. Rolls even when folded.",
       description:
-        "Rollit attaches to the scooter you already own, so it rolls with you from home, through the station, all the way to your desk. The first and last mile, without a car.",
+        "Rollit attaches to the scooter you already own, so it rolls with you from home, through the station, all the way to your desk. The first and last mile, solved.",
     },
     nav: {
       label: "Navigation",
@@ -223,7 +223,7 @@ export const content: Record<Lang, Dictionary> = {
       play: "Play animation",
     },
     mile: {
-      title: "The first and last mile, without a car.",
+      title: "The first and last mile, solved.",
       lede: "Trains and buses are great for the middle of the trip. The hard part is getting to them and from them. A scooter solves that, but until now you had to carry it onto public transport, so many people just stayed in the car. Rollit closes the gap.",
       imageAlt: "A scooter with Rollit on a green path at sunset",
       points: [

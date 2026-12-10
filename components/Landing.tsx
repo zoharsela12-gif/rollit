@@ -165,7 +165,6 @@ export function Landing() {
         <section className="mile sec pad" id="mile">
           <div className="wrap">
             <h2>{t.mile.title}</h2>
-            <p className="lede">{t.mile.lede}</p>
             <figure className="milepic">
               <Image src="/images/ride.webp" alt={t.mile.imageAlt} width={1600} height={893} sizes="(max-width: 1260px) 100vw, 1200px" />
             </figure>
