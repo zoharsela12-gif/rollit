@@ -111,7 +111,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "מכירים את זה?",
       lede: "קורקינט פרטי הוא הכי כיף שיש בדרך לאנשהו. אז למה ברגע שיורדים ממנו, הכיף נגמר?",
       points: [
-        { title: "12–26 ק\"ג של כאב ראש", text: "גם כשהוא מקופל, קורקינט הוא עדיין חתיכת מתכת שלא נעים להחזיק, לא כל שכן לסחוב ברחוב." },
+        { title: "12–26 ק\"ג של כאב ראש", text: "גם כשהוא מקופל, קורקינט הוא עדיין חתיכת מתכת שלא נעים לסחוב ולהרים." },
         { title: "אין לו איפה \"לשבת\"", text: "בבית קפה, במסעדה, ברכבת, בקניון — תמיד יוצא לחפש פינה, להתנצל או לבקש רשות." },
         { title: "השיתופי? כבר הייתם שם", text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים." },
       ],
@@ -246,7 +246,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "Sound familiar?",
       lede: "A personal scooter is the most fun way to get somewhere. So why does the fun stop the moment you step off?",
       points: [
-        { title: "12–26 kg of headache", text: "Even folded, a scooter is still a chunk of metal that's no fun to hold, let alone carry down the street." },
+        { title: "12–26 kg of headache", text: "Even folded, a scooter is still a chunk of metal that's no fun to carry or lift." },
         { title: "Nowhere for it to \"sit\"", text: "At a café, a restaurant, on the train, at the mall: you always end up hunting for a corner, apologizing or asking permission." },
         { title: "Shared scooters? Been there", text: "Pricey over time, not always available, not always clean, and nobody promises the brakes even work." },
       ],
