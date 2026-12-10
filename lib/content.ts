@@ -102,7 +102,7 @@ export const content: Record<Lang, Dictionary> = {
       lede: "רכבת ואוטובוס מצוינים באמצע הדרך. הבעיה היא להגיע אליהם ומהם. קורקינט פותר את זה, אבל עד היום היה צריך לסחוב אותו לתוך התחבורה הציבורית, ולכן הרבה אנשים פשוט נשארו ברכב. Rollit סוגר את הפער.",
       imageAlt: "קורקינט עם Rollit בשביל ירוק באור שקיעה",
       points: [
-        { title: "בלי פקקים ובלי חניה", text: "לא מחפשים חניה ליד העבודה ולא עומדים בפקק בכניסה לעיר." },
+        { title: "בלי פקקים ובלי חניה", text: "לא מחפשים חניה ולא עומדים בפקק בכניסה לעיר." },
         { title: "בלי לסחוב בתחנה", text: "בתחנה הקורקינט מתקפל ומתגלגל לצידך, ברציף, בקרון ובאוטובוס." },
         { title: "נסיעה ירוקה מדלת לדלת", text: "רכב אחד פחות על הכביש, ואפס פליטות בקילומטרים שבהם פעם נסעת ברכב." },
       ],
@@ -237,7 +237,7 @@ export const content: Record<Lang, Dictionary> = {
       lede: "Trains and buses are great for the middle of the trip. The hard part is getting to them and from them. A scooter solves that, but until now you had to carry it onto public transport, so many people just stayed in the car. Rollit closes the gap.",
       imageAlt: "A scooter with Rollit on a green path at sunset",
       points: [
-        { title: "No traffic, no parking", text: "No hunting for parking near work and no queue at the city entrance." },
+        { title: "No traffic, no parking", text: "No hunting for parking and no queue at the city entrance." },
         { title: "No carrying at the station", text: "At the station the scooter folds and rolls beside you, on the platform, the train and the bus." },
         { title: "Green, door to door", text: "One less car on the road, and zero emissions on the miles you used to drive." },
       ],
