@@ -338,7 +338,7 @@ export function Landing() {
 
       <footer className="pad">
         <div className="wrap">
-          <Image src="/images/logo-white.png" alt="Rollit" width={400} height={192} />
+          <Image src="/images/logo-color.png" alt="Rollit" width={998} height={459} sizes="200px" />
           <span>{t.footer.tagline}</span>
           <span>{t.footer.follow}</span>
           <span>{t.footer.rights}</span>
