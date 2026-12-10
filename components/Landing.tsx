@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { startCommute } from "@/lib/commute";
 import { LeadForm } from "./LeadForm";
+import { lineBreakScene, sameMorningScene } from "@/lib/illustrations";
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -12,29 +13,10 @@ const Arrow = () => (
   </svg>
 );
 
-const Cross = () => (
-  <svg className="mk" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M7 7l10 10M17 7L7 17" />
-  </svg>
-);
-const Dash = () => (
-  <svg className="mk" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M6 12h12" />
-  </svg>
-);
-const Check = () => (
-  <svg className="mk" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
-  </svg>
-);
-
-/* icons for the compare rows: home, ride, train, office, café */
-const momentIcons = [
-  <><path d="M4 11l8-7 8 7v9H4z" /><path d="M10 20v-6h4v6" /></>,
-  <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M6 18h12M15 18L12 4h-3" /></>,
-  <><rect x="4" y="5" width="16" height="12" rx="3" /><path d="M4 11h16M8 17l-2 3M16 17l2 3" /></>,
-  <><rect x="3" y="8" width="18" height="11" rx="2" /><path d="M9 8V5h6v3M3 13h18" /></>,
-  <><path d="M5 9h12v5a5 5 0 01-5 5H10a5 5 0 01-5-5z" /><path d="M17 11h1.5a2.5 2.5 0 010 5H17M8 3v3M12 3v3" /></>,
+const pitIcons = [
+  <><path d="M8 8a4 4 0 018 0" /><path d="M6 8h12l2 12H4z" /><path d="M9.5 14h5" /></>,
+  <><path d="M7 4v9h10M7 13v7M17 13v7M7 9h8" /><path d="M3 3l18 18" /></>,
+  <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M6 18h12M15 18L12 5h-3" /><path d="M17 4.5a2.5 2.5 0 114 1.8c-.8.6-1.5 1-1.5 2" /><circle cx="19.5" cy="10.5" r=".4" /></>,
 ];
 
 /* icons for the benefit cards */
@@ -123,6 +105,103 @@ function Hero() {
   );
 }
 
+function LineBreak() {
+  const { t, dir } = useLanguage();
+  return (
+    <section className="brk" id="pains">
+      <div className="fun pad">
+        <div className="wrap">
+          <p className="kick">{t.brk.kicker}</p>
+          <h2>{t.brk.title}</h2>
+          <p className="lede">{t.brk.lede}</p>
+          <p className="ask">{t.brk.ask}</p>
+        </div>
+      </div>
+      <div className="brkart" aria-hidden="true">
+        <svg className="bd" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax meet" dangerouslySetInnerHTML={{ __html: lineBreakScene(false, t.brk.drop, dir) }} />
+        <svg className="bm" viewBox="0 0 400 340" preserveAspectRatio="xMidYMax meet" dangerouslySetInnerHTML={{ __html: lineBreakScene(true, t.brk.drop, dir) }} />
+      </div>
+      <div className="hard pad">
+        <div className="wrap">
+          <h2>{t.pains.title}</h2>
+          <div className="pits">
+            {t.pains.points.map((p, i) => (
+              <article className="pit" key={p.title}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">{pitIcons[i]}</svg>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SameMorning() {
+  const { t } = useLanguage();
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.35 },
+    );
+    list.querySelectorAll(".mo").forEach((m) => io.observe(m));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <section className="day sec pad" id="route">
+      <div className="wrap">
+        <div className="dhead">
+          <h2>{t.day.title}</h2>
+          <p className="lede">{t.day.lede}</p>
+          <div className="keys">
+            <span className="kb">{t.day.before}</span>
+            <span className="ka">{t.day.after}</span>
+          </div>
+        </div>
+        <ol className="moments" ref={listRef}>
+          {t.day.moments.map((m) => (
+            <li className="mo" key={m.scene}>
+              <div className="tm">
+                <b>{m.time}</b>
+                <span>{m.place}</span>
+              </div>
+              <figure className="pn b">
+                <svg viewBox="0 0 400 240" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sameMorningScene(m.scene, "b") }} />
+                <figcaption>{m.before}</figcaption>
+              </figure>
+              <figure className="pn a">
+                <svg viewBox="0 0 400 240" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sameMorningScene(m.scene, "a") }} />
+                <figcaption>{m.after}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+        <div className="dend">
+          <Image src="/images/closing.webp" alt={t.day.imageAlt} width={900} height={1125} sizes="(max-width: 820px) 100vw, 420px" />
+          <div>
+            <p className="big">{t.day.endTitle}</p>
+            <p className="lede">{t.day.endLede}</p>
+            <a className="btn" href="#join">
+              {t.day.cta} <Arrow />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function LanguageToggle() {
   const { lang, toggleLang } = useLanguage();
   return (
@@ -179,65 +258,9 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="pains sec pad" id="pains">
-          <div className="wrap">
-            <h2>{t.pains.title}</h2>
-            <p className="lede">{t.pains.lede}</p>
-            <div className="bgrid">
-              {t.pains.points.map((p) => (
-                <article className="bn" key={p.title}>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <LineBreak />
 
-        <section className="route sec pad" id="route">
-          <div className="wrap">
-            <div className="head">
-              <h2>{t.route.title}</h2>
-              <p className="lede">{t.route.lede}</p>
-            </div>
-            <div className="cmp" role="table" aria-label={t.route.tableLabel}>
-              <div className="cr ch" role="row">
-                <div className="cm" role="columnheader" />
-                <div className="cwo" role="columnheader">{t.route.without}</div>
-                <div className="cw" role="columnheader">
-                  <b>{t.route.with}</b>
-                </div>
-              </div>
-              {t.route.rows.map((r, i) => (
-                <div className="cr" role="row" key={r.moment}>
-                  <div className="cm" role="rowheader">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">{momentIcons[i]}</svg>
-                    <span>{r.moment}</span>
-                  </div>
-                  <div className={r.neutral ? "cwo ok" : "cwo"} role="cell">
-                    {r.neutral ? <Dash /> : <Cross />}
-                    <span>{r.without}</span>
-                  </div>
-                  <div className="cw" role="cell">
-                    <Check />
-                    <span>{r.with}</span>
-                  </div>
-                </div>
-              ))}
-              <div className="cr cf" role="row">
-                <div className="cm" role="cell" />
-                <div className="cwo" role="cell">
-                  <b>{t.route.totalWithout.count}</b>
-                  <span>{t.route.totalWithout.text}</span>
-                </div>
-                <div className="cw" role="cell">
-                  <b>{t.route.totalWith.count}</b>
-                  <span>{t.route.totalWith.text}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SameMorning />
 
         <section className="how sec pad" id="how">
           <div className="wrap">

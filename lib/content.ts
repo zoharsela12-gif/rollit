@@ -19,15 +19,17 @@ export type Dictionary = {
   };
   mile: { title: string; lede: string; imageAlt: string; points: Item[] };
   pains: { title: string; lede: string; points: Item[] };
-  route: {
+  brk: { kicker: string; title: string; lede: string; ask: string; drop: string };
+  day: {
     title: string;
     lede: string;
-    tableLabel: string;
-    without: string;
-    with: string;
-    rows: { moment: string; without: string; with: string; neutral?: boolean }[];
-    totalWithout: { count: string; text: string };
-    totalWith: { count: string; text: string };
+    before: string;
+    after: string;
+    moments: { time: string; place: string; scene: string; before: string; after: string }[];
+    endTitle: string;
+    endLede: string;
+    cta: string;
+    imageAlt: string;
   };
   how: { title: string; steps: (Item & { alt: string })[] };
   why: { title: string; points: Item[] };
@@ -71,7 +73,7 @@ export const content: Record<Lang, Dictionary> = {
       label: "ניווט",
       links: [
         { href: "#mile", label: "בלי רכב" },
-        { href: "#route", label: "יום עם קורקינט" },
+        { href: "#route", label: "אותו בוקר" },
         { href: "#why", label: "למה Rollit" },
         { href: "#how", label: "איך זה עובד" },
       ],
@@ -116,21 +118,29 @@ export const content: Record<Lang, Dictionary> = {
         { title: "השיתופי?", text: "יקר בטווח הארוך, לא תמיד זמין, לא תמיד נקי, ואף אחד לא מבטיח לכם שהבלמים בכלל עובדים." },
       ],
     },
-    route: {
-      title: "הנסיעה היא החלק הקל. כל השאר הוא Rollit.",
-      lede: "יום רגיל עם קורקינט: הוא נוסע מעט, ובשאר הזמן צריך לאחסן אותו, להעביר אותו ולמצוא לו מקום. כך זה נראה בלי Rollit ועם Rollit.",
-      tableLabel: "השוואה בין יום בלי Rollit ליום עם Rollit",
-      without: "בלי Rollit",
-      with: "עם Rollit",
-      rows: [
-        { moment: "בבית", without: "שוכב במסדרון וחוסם את המעבר", with: "עומד זקוף בפינה, כמו מזוודה" },
-        { moment: "בנסיעה", without: "נוסע מצוין", with: "נוסע מצוין, ו-Rollit נשאר מותקן בלי להפריע", neutral: true },
-        { moment: "ברכבת ובאוטובוס", without: "16 ק\"ג בידיים, במדרגות ובקרון", with: "מתגלגל לרציף ועומד לידך בקרון" },
-        { moment: "במשרד", without: "נשען על הקיר או נשאר בחניה", with: "נכנס איתך ועומד ליד השולחן" },
-        { moment: "בבית קפה ובקניון", without: "נשאר נעול ברחוב", with: "נכנס איתך ועומד ליד הכיסא" },
+    brk: {
+      kicker: "על הקורקינט",
+      title: "הכי כיף שיש.",
+      lede: "רוח בפנים, אפס פקקים, שומרים על הסביבה ועל איכות כלי התחבורה שלך. קורקינט פרטי הוא הדרך הכי טובה לעבור את העיר.",
+      ask: "אז למה ברגע שיורדים ממנו הכיף נגמר?",
+      drop: "ואז יורדים ממנו.",
+    },
+    day: {
+      title: "אותו בוקר, פעמיים.",
+      lede: "אותה דרך לעבודה ואותו קורקינט. ההבדל הוא מה שקורה בכל הרגעים שבהם לא נוסעים עליו.",
+      before: "לפני Rollit",
+      after: "עם Rollit",
+      moments: [
+        { time: "07:40", place: "בבית", scene: "home", before: "הקורקינט שוכב לרוחב המסדרון, ומדלגים מעליו כדי לצאת.", after: "הוא עומד זקוף בפינה, כמו מזוודה. לוקחים ויוצאים." },
+        { time: "08:05", place: "בתחנה", scene: "stairs", before: "16 ק\"ג בידיים, מדרגה אחרי מדרגה.", after: "מקפלים, והוא מתגלגל לידך עד הרציף." },
+        { time: "08:20", place: "בקרון", scene: "train", before: "מחזיקים אותו כל הנסיעה וחוסמים את המעבר.", after: "הוא עומד לידך ותופס מקום של תיק." },
+        { time: "08:50", place: "במשרד", scene: "office", before: "נשאר למטה בחניה, ומקווים שיחכה.", after: "נכנס איתך למעלית ועומד ליד השולחן." },
+        { time: "13:00", place: "בצהריים", scene: "cafe", before: "נעול לעמוד ברחוב, ואוכלים בעין אחת עליו.", after: "נכנס איתך לבית הקפה ועומד ליד הכיסא." },
       ],
-      totalWithout: { count: "4 מתוך 5", text: "רגעים שבהם הקורקינט מפריע או נסחב" },
-      totalWith: { count: "0 מתוך 5", text: "הוא פשוט מתגלגל איתך" },
+      endTitle: "אותו בוקר. בלי לסחוב כלום.",
+      endLede: "הנסיעה היא החלק הקל. כל השאר הוא Rollit.",
+      cta: "להצטרף לרשימת ההמתנה",
+      imageAlt: "קורקינט מקופל עם Rollit עומד זקוף על רקע ליים",
     },
     how: {
       title: "מתקינים פעם אחת. מגלגלים תמיד.",
@@ -206,7 +216,7 @@ export const content: Record<Lang, Dictionary> = {
       label: "Navigation",
       links: [
         { href: "#mile", label: "No car" },
-        { href: "#route", label: "A scooter day" },
+        { href: "#route", label: "Same morning" },
         { href: "#why", label: "Why Rollit" },
         { href: "#how", label: "How it works" },
       ],
@@ -251,21 +261,29 @@ export const content: Record<Lang, Dictionary> = {
         { title: "Shared scooters?", text: "Pricey over time, not always available, not always clean, and nobody promises the brakes even work." },
       ],
     },
-    route: {
-      title: "The ride is the easy part. Everything else is Rollit.",
-      lede: "A normal day with a scooter: it rides a little, and the rest of the time you have to store it, move it and find it a spot. Here is how that looks without Rollit and with it.",
-      tableLabel: "Comparison of a day without Rollit and a day with Rollit",
-      without: "Without Rollit",
-      with: "With Rollit",
-      rows: [
-        { moment: "At home", without: "Lies in the hallway and blocks the way", with: "Stands upright in the corner, like a suitcase" },
-        { moment: "Riding", without: "Rides great", with: "Rides great, and Rollit stays on without getting in the way", neutral: true },
-        { moment: "Train and bus", without: "16 kg in your hands, on stairs and in the carriage", with: "Rolls to the platform and stands beside you on the train" },
-        { moment: "At the office", without: "Leans on a wall or stays in the parking lot", with: "Comes in with you and stands by your desk" },
-        { moment: "Café and mall", without: "Stays locked on the street", with: "Comes in with you and stands by your chair" },
+    brk: {
+      kicker: "On the scooter",
+      title: "Pure fun.",
+      lede: "Wind in your face, zero traffic, kinder to the planet and to the ride you own. A personal scooter is the best way to cross the city.",
+      ask: "So why does the fun stop the moment you step off?",
+      drop: "Then you step off.",
+    },
+    day: {
+      title: "Same morning, twice.",
+      lede: "Same route to work, same scooter. The difference is everything that happens when you're not riding it.",
+      before: "Before Rollit",
+      after: "With Rollit",
+      moments: [
+        { time: "07:40", place: "At home", scene: "home", before: "The scooter lies across the hallway, and you step over it to get out.", after: "It stands upright in the corner, like a suitcase. Grab it and go." },
+        { time: "08:05", place: "At the station", scene: "stairs", before: "16 kg in your hands, one stair at a time.", after: "Fold it, and it rolls beside you to the platform." },
+        { time: "08:20", place: "On the train", scene: "train", before: "You hold it the whole ride and block the aisle.", after: "It stands beside you and takes the space of a bag." },
+        { time: "08:50", place: "At the office", scene: "office", before: "It stays downstairs in the parking lot, and you hope it waits.", after: "It rides the elevator with you and stands by your desk." },
+        { time: "13:00", place: "Lunch", scene: "cafe", before: "Locked to a pole outside, and you eat with one eye on it.", after: "It comes into the café with you and stands by your chair." },
       ],
-      totalWithout: { count: "4 of 5", text: "moments when the scooter is in the way or carried" },
-      totalWith: { count: "0 of 5", text: "it just rolls with you" },
+      endTitle: "Same morning. Nothing to carry.",
+      endLede: "The ride is the easy part. Everything else is Rollit.",
+      cta: "Join the waitlist",
+      imageAlt: "A folded scooter with Rollit standing upright on a lime background",
     },
     how: {
       title: "Install once. Roll always.",
