@@ -59,7 +59,8 @@ export type Dictionary = {
     agePlaceholder: string;
     cityPlaceholder: string;
   };
-  footer: { tagline: string; follow: string; rights: string };
+  founder: { kicker: string; title: string; paras: string[]; linkedin: string; facebook: string; investors: string; imageAlt: string };
+  footer: { tagline: string; follow: string; rights: string; privacy: string; accessibility: string };
 };
 
 export const content: Record<Lang, Dictionary> = {
@@ -194,16 +195,31 @@ export const content: Record<Lang, Dictionary> = {
       success: "תודה, נרשמת! נעדכן אותך ראשון/ה כשההזמנות נפתחות.",
       duplicate: "האימייל הזה כבר ברשימה. נעדכן אותך ראשון/ה.",
       error: "משהו השתבש. נסו שוב או צרו איתנו קשר ישירות.",
-      privacy: "הפרטים נשמרים באופן מאובטח ולא יועברו לצד שלישי.",
+      privacy: "נשתמש בפרטים רק כדי לעדכן אותך על Rollit. אפשר לבקש להסיר אותם בכל עת.",
       namePlaceholder: "לדוגמה: דנה כהן",
       emailPlaceholder: "you@example.com",
       agePlaceholder: "27",
       cityPlaceholder: "תל אביב",
     },
+    founder: {
+      kicker: "מי אני",
+      title: "נעים מאוד, אני זוהר.",
+      paras: [
+        "אחרי 12 שנים בצבא, רגע לפני השחרור, מצאתי את עצמי על המדרגות של תחנת הרכבת עם קורקינט של 16 ק\"ג בידיים. הנסיעה הייתה הכי קלה שיש. כל מה שבא אחריה היה הכי קשה.",
+        "שם נולד Rollit. פיתחתי אותו כדי שהקורקינט שכבר יש לך יתגלגל לצידך גם כשהוא מקופל: ברכבת, במשרד ובבית הקפה. היום הוא מוגן בפטנט בישראל, בארה\"ב, בבריטניה, בגרמניה ובסין.",
+        "אני משתפת את כל הדרך, מהשרטוט הראשון ועד הייצור.",
+      ],
+      linkedin: "הלינקדאין שלי",
+      facebook: "Rollit בפייסבוק",
+      investors: "משקיעים ושותפים? אשמח לדבר.",
+      imageAlt: "זוהר מרכיבה את Rollit על קורקינט",
+    },
     footer: {
       tagline: "Rollit. Keep on roll.",
       follow: "עקבו אחרי התהליך בעמוד הפייסבוק של Rollit",
       rights: "© 2026 Rollit",
+      privacy: "מדיניות פרטיות",
+      accessibility: "הצהרת נגישות",
     },
   },
   en: {
@@ -337,16 +353,31 @@ export const content: Record<Lang, Dictionary> = {
       success: "Thanks, you're on the list! We'll tell you first when orders open.",
       duplicate: "This email is already on the list. We'll tell you first.",
       error: "Something went wrong. Please try again or contact us directly.",
-      privacy: "Your details are stored securely and never shared with third parties.",
+      privacy: "We only use your details to update you about Rollit. You can ask us to remove them at any time.",
       namePlaceholder: "e.g. Dana Cohen",
       emailPlaceholder: "you@example.com",
       agePlaceholder: "27",
       cityPlaceholder: "Tel Aviv",
     },
+    founder: {
+      kicker: "About me",
+      title: "Hi, I'm Zohar.",
+      paras: [
+        "After 12 years in the army, just before my release, I found myself on the stairs of a train station holding a 16 kg scooter. The ride was the easy part. Everything after it was the hard part.",
+        "That is where Rollit was born. I built it so the scooter you already own rolls beside you even when folded: on the train, at the office, at the café. Today it is patented in Israel, the US, the UK, Germany and China.",
+        "I am sharing the whole journey, from the first sketch to production.",
+      ],
+      linkedin: "My LinkedIn",
+      facebook: "Rollit on Facebook",
+      investors: "Investors and partners? Let's talk.",
+      imageAlt: "Zohar fitting Rollit to a scooter",
+    },
     footer: {
       tagline: "Rollit. Keep on roll.",
       follow: "Follow the build on the Rollit Facebook page",
       rights: "© 2026 Rollit",
+      privacy: "Privacy policy",
+      accessibility: "Accessibility statement",
     },
   },
 };
