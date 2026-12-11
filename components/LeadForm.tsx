@@ -96,7 +96,9 @@ export function LeadForm() {
           {t.form.error}
         </p>
       )}
-      <p className="fine">{t.form.privacy}</p>
+      <p className="fine">
+        {t.form.privacy} <a href="/privacy">{t.footer.privacy}</a>
+      </p>
     </form>
   );
 }
