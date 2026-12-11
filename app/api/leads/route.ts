@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { saveLead } from "@/lib/leads";
+import { saveLead, type Lead } from "@/lib/leads";
+import { sendLeadEmails } from "@/lib/mail";
 import type { ScooterUsage } from "@/lib/content";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,15 +32,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Age must be a number" }, { status: 400 });
   }
 
+  const lead: Lead = {
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    age: typeof age === "number" ? age : undefined,
+    city: typeof city === "string" ? city.trim() : undefined,
+    scooterUsage: scooterUsage as ScooterUsage,
+    lang: typeof lang === "string" ? lang : undefined,
+  };
+
   try {
-    await saveLead({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      age: typeof age === "number" ? age : undefined,
-      city: typeof city === "string" ? city.trim() : undefined,
-      scooterUsage: scooterUsage as ScooterUsage,
-      lang: typeof lang === "string" ? lang : undefined,
-    });
+    await saveLead(lead);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error";
     if (message.includes("duplicate key")) {
@@ -48,6 +51,8 @@ export async function POST(req: NextRequest) {
     // TEMP: surfacing the real error to diagnose the production 500 — revert once fixed.
     return NextResponse.json({ error: "Failed to save lead", detail: message }, { status: 500 });
   }
+
+  await sendLeadEmails(lead);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
