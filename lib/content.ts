@@ -72,7 +72,7 @@ export const content: Record<Lang, Dictionary> = {
     nav: {
       label: "ניווט",
       links: [
-        { href: "#mile", label: "בלי רכב" },
+        { href: "#mile", label: "Rollit" },
         { href: "#route", label: "אותו בוקר" },
         { href: "#why", label: "למה Rollit" },
         { href: "#how", label: "איך זה עובד" },
@@ -215,7 +215,7 @@ export const content: Record<Lang, Dictionary> = {
     nav: {
       label: "Navigation",
       links: [
-        { href: "#mile", label: "No car" },
+        { href: "#mile", label: "Rollit" },
         { href: "#route", label: "Same morning" },
         { href: "#why", label: "Why Rollit" },
         { href: "#how", label: "How it works" },
