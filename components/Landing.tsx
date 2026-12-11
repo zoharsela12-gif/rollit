@@ -216,25 +216,30 @@ export function Landing() {
 
   return (
     <>
+      <div className="navbar pad">
+        <div className="wrap">
+          <header className="nav">
+            <Image src="/images/logo-white.png" alt="Rollit" width={400} height={192} priority />
+            <nav aria-label={t.nav.label}>
+              {t.nav.links.map((l) => (
+                <a key={l.href} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+            <div className="navr">
+              <LanguageToggle />
+              <a className="btn" href="#join">
+                {t.nav.cta}
+              </a>
+            </div>
+          </header>
+        </div>
+      </div>
+
       <div className="top">
         <div className="pad">
           <div className="wrap">
-            <header className="nav">
-              <Image src="/images/logo-white.png" alt="Rollit" width={400} height={192} priority />
-              <nav aria-label={t.nav.label}>
-                {t.nav.links.map((l) => (
-                  <a key={l.href} href={l.href}>
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-              <div className="navr">
-                <LanguageToggle />
-                <a className="btn" href="#join">
-                  {t.nav.cta}
-                </a>
-              </div>
-            </header>
             <Hero />
           </div>
         </div>
