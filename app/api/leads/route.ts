@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { name, email, age, city, scooterUsage, lang } = body as Record<string, unknown>;
+  const { name, email, age, city, scooterUsage, scooterModel, lang } = body as Record<string, unknown>;
 
   if (typeof name !== "string" || name.trim().length === 0) {
     return NextResponse.json({ error: "Name is required" }, { status: 400 });
@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
     email: email.trim().toLowerCase(),
     age: typeof age === "number" ? age : undefined,
     city: typeof city === "string" ? city.trim() : undefined,
+    scooterModel: typeof scooterModel === "string" ? scooterModel.trim().slice(0, 80) : undefined,
     scooterUsage: scooterUsage as ScooterUsage,
     lang: typeof lang === "string" ? lang : undefined,
   };

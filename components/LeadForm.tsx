@@ -22,6 +22,7 @@ export function LeadForm() {
       age: ageRaw ? Number(ageRaw) : undefined,
       city: String(formData.get("city") ?? ""),
       scooterUsage: String(formData.get("scooterUsage") ?? ""),
+      scooterModel: String(formData.get("scooterModel") ?? ""),
       lang,
     };
 
@@ -87,6 +88,10 @@ export function LeadForm() {
             </option>
           ))}
         </select>
+      </label>
+      <label>
+        {t.form.scooterModel}
+        <input name="scooterModel" type="text" maxLength={80} placeholder={t.form.scooterModelPlaceholder} />
       </label>
       <button className="btn" type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? t.form.submitting : t.form.submit}

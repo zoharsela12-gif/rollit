@@ -48,6 +48,8 @@ export type Dictionary = {
     scooterUsageLabel: string;
     scooterUsagePlaceholder: string;
     scooterUsageOptions: { value: ScooterUsage; label: string }[];
+    scooterModel: string;
+    scooterModelPlaceholder: string;
     submit: string;
     submitting: string;
     success: string;
@@ -190,6 +192,8 @@ export const content: Record<Lang, Dictionary> = {
         { value: "shared", label: "משתמש/ת בקורקינטים שיתופיים" },
         { value: "none", label: "לא משתמש/ת בקורקינט כיום" },
       ],
+      scooterModel: "איזה קורקינט יש לך? (יצרן ודגם, לא חובה)",
+      scooterModelPlaceholder: "לדוגמה: Xiaomi Pro 2",
       submit: "להצטרף לרשימה",
       submitting: "שולח...",
       success: "תודה, נרשמת! כשההזמנות ייפתחו, נעדכן אותך לפני כולם.",
@@ -348,6 +352,8 @@ export const content: Record<Lang, Dictionary> = {
         { value: "shared", label: "I use shared scooters" },
         { value: "none", label: "I don't use a scooter today" },
       ],
+      scooterModel: "Which scooter do you have? (make and model, optional)",
+      scooterModelPlaceholder: "e.g. Xiaomi Pro 2",
       submit: "Join the list",
       submitting: "Sending...",
       success: "Thanks, you're on the list! We'll tell you first when orders open.",

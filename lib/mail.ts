@@ -78,7 +78,8 @@ function notice(lead: Lead) {
     ["אימייל", lead.email],
     ["גיל", lead.age != null ? String(lead.age) : "-"],
     ["עיר", lead.city || "-"],
-    ["קורקינט", usage],
+    ["שימוש בקורקינט", usage],
+    ["דגם", lead.scooterModel || "-"],
     ["שפה", lead.lang === "en" ? "אנגלית" : "עברית"],
   ];
   return {
