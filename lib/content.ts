@@ -173,7 +173,7 @@ export const content: Record<Lang, Dictionary> = {
       ],
     },
     join: {
-      title: "היו הראשונים להתגלגל.",
+      title: "מתגלגלים ראשונים.",
       lede: "Rollit בדרך לייצור. הצטרפו לרשימת ההמתנה, ונעדכן לפני כולם כשההזמנות ייפתחו, כולל מחיר השקה שמור לרשימה.",
       imageAlt: "קורקינט פתוח עם Rollit, לוגו וסלוגן Keep on roll",
     },
