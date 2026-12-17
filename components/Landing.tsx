@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { startCommute } from "@/lib/commute";
 import { LeadForm } from "./LeadForm";
+import { site } from "@/lib/site";
 import { lineBreakScene, sameMorningScene } from "@/lib/illustrations";
 
 const Arrow = () => (
@@ -329,6 +330,38 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="founder sec pad" id="founder">
+          <div className="wrap">
+            <Image className="fimg" src="/images/founder.webp" alt={t.founder.imageAlt} width={800} height={1000} sizes="(max-width: 820px) 100vw, 440px" />
+            <div>
+              <p className="kick">{t.founder.kicker}</p>
+              <h2>{t.founder.title}</h2>
+              {t.founder.paras.map((p) => (
+                <p className="lede" key={p}>{p}</p>
+              ))}
+              {(site.linkedin || site.facebook) && (
+                <div className="flinks">
+                  {site.linkedin && (
+                    <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                      {t.founder.linkedin}
+                    </a>
+                  )}
+                  {site.facebook && (
+                    <a className="btn line" href={site.facebook} target="_blank" rel="noopener noreferrer">
+                      {t.founder.facebook}
+                    </a>
+                  )}
+                </div>
+              )}
+              {site.linkedin && (
+                <p className="finv">
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">{t.founder.investors}</a>
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
         <section className="join sec pad" id="join">
           <div className="wrap grid">
             <div>
@@ -345,7 +378,15 @@ export function Landing() {
         <div className="wrap">
           <Image src="/images/logo-color.png" alt="Rollit" width={998} height={459} sizes="200px" />
           <span>{t.footer.tagline}</span>
-          <span>{t.footer.follow}</span>
+          {site.facebook ? (
+            <a href={site.facebook} target="_blank" rel="noopener noreferrer">{t.footer.follow}</a>
+          ) : (
+            <span>{t.footer.follow}</span>
+          )}
+          <span className="flegal">
+            <a href="/privacy">{t.footer.privacy}</a>
+            <a href="/accessibility">{t.footer.accessibility}</a>
+          </span>
           <span>{t.footer.rights}</span>
         </div>
       </footer>
