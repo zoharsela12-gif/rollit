@@ -210,7 +210,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "נעים מאוד, אני זוהר.",
       paras: [
         "אחרי 12 שנים בצבא, רגע לפני השחרור, מצאתי את עצמי על המדרגות של תחנת הרכבת עם קורקינט של 16 ק\"ג בידיים. הנסיעה הייתה הכי קלה שיש. כל מה שבא אחריה היה הכי קשה.",
-        "שם נולד Rollit. פיתחתי אותו כדי שהקורקינט שכבר יש לך יתגלגל לצידך גם כשהוא מקופל: ברכבת, במשרד ובבית הקפה. היום הוא מוגן בפטנט בישראל, בארה\"ב, בבריטניה, בגרמניה ובסין.",
+        "שם נולד Rollit. פיתחתי אותו כדי שהקורקינט שכבר יש לך יתגלגל לצידך גם כשהוא מקופל: ברכבת, במשרד ובבית הקפה.",
         "אני משתפת את כל הדרך, מהשרטוט הראשון ועד הייצור.",
       ],
       linkedin: "הלינקדאין שלי",
@@ -370,7 +370,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "Hi, I'm Zohar.",
       paras: [
         "After 12 years in the army, just before my release, I found myself on the stairs of a train station holding a 16 kg scooter. The ride was the easy part. Everything after it was the hard part.",
-        "That is where Rollit was born. I built it so the scooter you already own rolls beside you even when folded: on the train, at the office, at the café. Today it is patented in Israel, the US, the UK, Germany and China.",
+        "That is where Rollit was born. I built it so the scooter you already own rolls beside you even when folded: on the train, at the office, at the café.",
         "I am sharing the whole journey, from the first sketch to production.",
       ],
       linkedin: "My LinkedIn",
