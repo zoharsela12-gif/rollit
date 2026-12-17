@@ -48,6 +48,8 @@ export type Dictionary = {
     scooterUsageLabel: string;
     scooterUsagePlaceholder: string;
     scooterUsageOptions: { value: ScooterUsage; label: string }[];
+    scooterModel: string;
+    scooterModelPlaceholder: string;
     submit: string;
     submitting: string;
     success: string;
@@ -148,7 +150,7 @@ export const content: Record<Lang, Dictionary> = {
       steps: [
         { title: "מתחבר לקורקינט שלך", text: "אחרי ההתקנה הוא נשאר עליו גם בנסיעה, בלי לפרק ולהרכיב.", alt: "תקריב של מנגנון Rollit המותקן על הקורקינט" },
         { title: "מקפלים כרגיל", text: "הקורקינט נעמד זקוף על הגלגל של Rollit ותופס בערך שטח של מזוודה.", alt: "קורקינט מקופל עם Rollit עומד זקוף ברחוב" },
-        { title: "מגלגלים לאן שצריך", text: "רציף, מעלית, משרד, מסעדה. וכשרוצים לנסוע שוב, פותחים וממשיכים.", alt: "נוסעת מגלגלת קורקינט מקופל עם Rollit בתחנת רכבת" },
+        { title: "מגלגלים לאן שצריך", text: "רציף, מעלית, משרד, מסעדה. וכשרוצים לנסוע שוב, פותחים וממשיכים.", alt: "נוסע מגלגל קורקינט מקופל עם Rollit בתחנת רכבת" },
       ],
     },
     why: {
@@ -173,8 +175,8 @@ export const content: Record<Lang, Dictionary> = {
       ],
     },
     join: {
-      title: "היו הראשונים להתגלגל.",
-      lede: "הסדרה הראשונה יוצאת לייצור. הצטרפו לרשימת ההמתנה ונעדכן ראשונים כשההזמנות נפתחות, עם מחיר השקה למצטרפים מוקדמים.",
+      title: "מתגלגלים ראשונים.",
+      lede: "Rollit בדרך לייצור. הצטרפו לרשימת ההמתנה, ונעדכן לפני כולם כשההזמנות ייפתחו, כולל מחיר השקה שמור לרשימה.",
       imageAlt: "קורקינט פתוח עם Rollit, לוגו וסלוגן Keep on roll",
     },
     form: {
@@ -190,10 +192,12 @@ export const content: Record<Lang, Dictionary> = {
         { value: "shared", label: "משתמש/ת בקורקינטים שיתופיים" },
         { value: "none", label: "לא משתמש/ת בקורקינט כיום" },
       ],
+      scooterModel: "איזה קורקינט יש לך? (יצרן ודגם, לא חובה)",
+      scooterModelPlaceholder: "לדוגמה: Xiaomi Pro 2",
       submit: "להצטרף לרשימה",
       submitting: "שולח...",
-      success: "תודה, נרשמת! נעדכן אותך ראשון/ה כשההזמנות נפתחות.",
-      duplicate: "האימייל הזה כבר ברשימה. נעדכן אותך ראשון/ה.",
+      success: "תודה, נרשמת! כשההזמנות ייפתחו, נעדכן אותך לפני כולם.",
+      duplicate: "האימייל הזה כבר ברשימה. נעדכן אותך לפני כולם.",
       error: "משהו השתבש. נסו שוב או צרו איתנו קשר ישירות.",
       privacy: "נשתמש בפרטים רק כדי לעדכן אותך על Rollit. אפשר לבקש להסיר אותם בכל עת.",
       namePlaceholder: "לדוגמה: דנה כהן",
@@ -206,7 +210,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "נעים מאוד, אני זוהר.",
       paras: [
         "אחרי 12 שנים בצבא, רגע לפני השחרור, מצאתי את עצמי על המדרגות של תחנת הרכבת עם קורקינט של 16 ק\"ג בידיים. הנסיעה הייתה הכי קלה שיש. כל מה שבא אחריה היה הכי קשה.",
-        "שם נולד Rollit. פיתחתי אותו כדי שהקורקינט שכבר יש לך יתגלגל לצידך גם כשהוא מקופל: ברכבת, במשרד ובבית הקפה. היום הוא מוגן בפטנט בישראל, בארה\"ב, בבריטניה, בגרמניה ובסין.",
+        "שם נולד Rollit. פיתחתי אותו כדי שהקורקינט שכבר יש לך יתגלגל לצידך גם כשהוא מקופל: ברכבת, במשרד ובבית הקפה.",
         "אני משתפת את כל הדרך, מהשרטוט הראשון ועד הייצור.",
       ],
       linkedin: "הלינקדאין שלי",
@@ -332,7 +336,7 @@ export const content: Record<Lang, Dictionary> = {
     },
     join: {
       title: "Be the first to roll.",
-      lede: "The first batch is going into production. Join the waitlist and we will tell you first when orders open, with a launch price for early sign-ups.",
+      lede: "Rollit is on its way to production. Join the waitlist and we will tell you first when orders open, with a launch price for early sign-ups.",
       imageAlt: "An open scooter with Rollit, the logo and the Keep on roll slogan",
     },
     form: {
@@ -348,6 +352,8 @@ export const content: Record<Lang, Dictionary> = {
         { value: "shared", label: "I use shared scooters" },
         { value: "none", label: "I don't use a scooter today" },
       ],
+      scooterModel: "Which scooter do you have? (make and model, optional)",
+      scooterModelPlaceholder: "e.g. Xiaomi Pro 2",
       submit: "Join the list",
       submitting: "Sending...",
       success: "Thanks, you're on the list! We'll tell you first when orders open.",
@@ -364,7 +370,7 @@ export const content: Record<Lang, Dictionary> = {
       title: "Hi, I'm Zohar.",
       paras: [
         "After 12 years in the army, just before my release, I found myself on the stairs of a train station holding a 16 kg scooter. The ride was the easy part. Everything after it was the hard part.",
-        "That is where Rollit was born. I built it so the scooter you already own rolls beside you even when folded: on the train, at the office, at the café. Today it is patented in Israel, the US, the UK, Germany and China.",
+        "That is where Rollit was born. I built it so the scooter you already own rolls beside you even when folded: on the train, at the office, at the café.",
         "I am sharing the whole journey, from the first sketch to production.",
       ],
       linkedin: "My LinkedIn",
