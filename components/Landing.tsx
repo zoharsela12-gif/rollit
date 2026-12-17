@@ -332,7 +332,7 @@ export function Landing() {
 
         <section className="founder sec pad" id="founder">
           <div className="wrap">
-            <Image className="fimg" src="/images/founder.webp" alt={t.founder.imageAlt} width={800} height={1000} sizes="(max-width: 820px) 100vw, 440px" />
+            <Image className="fimg" src="/images/founder-2.webp" alt={t.founder.imageAlt} width={800} height={1000} sizes="(max-width: 820px) 100vw, 440px" />
             <div>
               <p className="kick">{t.founder.kicker}</p>
               <h2>{t.founder.title}</h2>
