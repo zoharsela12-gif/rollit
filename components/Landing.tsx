@@ -32,7 +32,7 @@ const benefitIcons = [
 const stepImages = [
   { src: "/images/mech.webp", w: 1100, h: 614, pos: undefined },
   { src: "/images/street.webp", w: 900, h: 1117, pos: "50% 85%" },
-  { src: "/images/station.webp", w: 900, h: 1600, pos: "50% 75%" },
+  { src: "/images/station-2.webp", w: 900, h: 1600, pos: "50% 75%" },
 ];
 
 type Commute = { setPlaying: (v: boolean) => void; destroy: () => void };
