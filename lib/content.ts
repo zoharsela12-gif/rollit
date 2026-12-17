@@ -174,7 +174,7 @@ export const content: Record<Lang, Dictionary> = {
     },
     join: {
       title: "היו הראשונים להתגלגל.",
-      lede: "הסדרה הראשונה יוצאת לייצור. הצטרפו לרשימת ההמתנה, ונעדכן לפני כולם כשההזמנות ייפתחו, כולל מחיר השקה שמור לרשימה.",
+      lede: "Rollit בדרך לייצור. הצטרפו לרשימת ההמתנה, ונעדכן לפני כולם כשההזמנות ייפתחו, כולל מחיר השקה שמור לרשימה.",
       imageAlt: "קורקינט פתוח עם Rollit, לוגו וסלוגן Keep on roll",
     },
     form: {
@@ -332,7 +332,7 @@ export const content: Record<Lang, Dictionary> = {
     },
     join: {
       title: "Be the first to roll.",
-      lede: "The first batch is going into production. Join the waitlist and we will tell you first when orders open, with a launch price for early sign-ups.",
+      lede: "Rollit is on its way to production. Join the waitlist and we will tell you first when orders open, with a launch price for early sign-ups.",
       imageAlt: "An open scooter with Rollit, the logo and the Keep on roll slogan",
     },
     form: {
