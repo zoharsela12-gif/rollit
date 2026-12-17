@@ -216,7 +216,7 @@ export const content: Record<Lang, Dictionary> = {
       linkedin: "הלינקדאין שלי",
       facebook: "Rollit בפייסבוק",
       investors: "משקיעים ושותפים? אשמח לדבר.",
-      imageAlt: "זוהר מרכיבה את Rollit על קורקינט",
+      imageAlt: "זוהר סלע, יוצרת Rollit",
     },
     footer: {
       tagline: "Rollit. Keep on roll.",
@@ -376,7 +376,7 @@ export const content: Record<Lang, Dictionary> = {
       linkedin: "My LinkedIn",
       facebook: "Rollit on Facebook",
       investors: "Investors and partners? Let's talk.",
-      imageAlt: "Zohar fitting Rollit to a scooter",
+      imageAlt: "Zohar Sela, founder of Rollit",
     },
     footer: {
       tagline: "Rollit. Keep on roll.",
