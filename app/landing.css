@@ -278,3 +278,5 @@ footer a{color:inherit}
 .legal li{margin:4px 0}
 .legal a{color:inherit}
 .legal .todo{background:#fff4c2;color:#11160b;padding:0 4px;border-radius:4px}
+/* "With Rollit" on the right (first in RTL), "before" on the left; DOM order kept for reading order */
+.mo .pn.a{order:1}.mo .pn.b{order:2}.keys .ka{order:-1}
